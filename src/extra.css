@@ -1,0 +1,9 @@
+.creneaux button:disabled { text-decoration: line-through; background: #eef1f6; }
+.ligne { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.recu { display: none; }
+@media print {
+  .notifs { display: none; }
+  body:has(.recu) * { visibility: hidden; }
+  .recu, body:has(.recu) .recu * { visibility: visible; }
+  .recu { display: block; position: fixed; top: 0; left: 0; right: 0; padding: 40px; text-align: center; }
+}

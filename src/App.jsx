@@ -23,7 +23,7 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/services').then(r => r.json()).then(setServices).catch(console.error)
-  }, [])
+  }, [user?.token])
 
   function connecter(u) {
     if (u) sessionStorage.setItem('user', JSON.stringify(u))
@@ -31,6 +31,7 @@ export default function App() {
     setUser(u)
     setPage('accueil')
   }
+  const renommer = nom => connecter({ ...user, nom })
 
   async function api(url, method = 'GET', body) {
     const r = await fetch(url, {
@@ -81,9 +82,9 @@ export default function App() {
         </section>
       </>}
       {!user && page === 'connexion' && <Auth lang={lang} onLogin={connecter} />}
-      {user?.role === 'patient' && <Patient lang={lang} user={user} services={services} api={api} />}
-      {user && user.role !== 'patient' && <Staff lang={lang} user={user} api={api} />}
-      <footer>{t.horaires}</footer>
+      {user?.role === 'patient' && <Patient lang={lang} user={user} services={services} api={api} onName={renommer} />}
+      {user && user.role !== 'patient' && <Staff lang={lang} user={user} api={api} onName={renommer} />}
+      {/* <footer>{t.horaires}</footer> */}
     </div>
   )
 }

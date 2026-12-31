@@ -75,3 +75,31 @@ footer { text-align: center; padding: 20px; color: #5a6b85; }
   header, footer, .side, .sans-print { display: none; }
 }
 .colonnes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.calendrier { background: #fff; border: 1px solid var(--ligne); border-radius: 14px; padding: 16px; margin: 16px 0; max-width: 560px; }
+.cal-titre { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-grille button { margin: 0; padding: 8px 0; background: #fff; color: var(--nuit); border-color: var(--ligne); }
+.cal-grille button.plein { background: var(--doux); border-color: var(--bleu); }
+.cal-grille button.choisi { background: var(--nuit); color: #fff; }
+.calendrier ul { margin-top: 12px; grid-template-columns: 1fr; }
+.notifs { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 12px; }
+
+.side button:nth-child(n)::before, .stats div:nth-child(n)::before { content: none; }
+.main > h2 { background: none; border: 0; padding: 0; font-size: 1.7rem; }
+.panneau { background: #fff; border: 1px solid var(--ligne); border-radius: 16px; padding: 24px; }
+.etapes { gap: 8px; }
+.etapes button { flex: 1; margin: 0; background: none; color: #6b7f9f; border: 0; border-bottom: 3px solid var(--ligne); border-radius: 0; }
+.etapes button.actif { color: var(--nuit); border-color: var(--bleu); }
+.etapes button:hover { background: var(--doux); }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.creneaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 16px; }
+.creneaux button { margin: 0; background: #fff; color: var(--nuit); border-color: var(--ligne); }
+.creneaux button.actif { background: var(--nuit); color: #fff; }
+.succes { text-align: center; }
+.succes .actions { justify-content: center; }
+.coche { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: #1f9d55; color: #fff; font-size: 2rem; line-height: 64px; }
+.rdvs { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.rdvs li { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; border-inline-start: 5px solid var(--bleu); }
+button.danger { background: #fff; color: #a12424; border-color: #f0b8b8; }
+button.danger:hover { background: #fde3e3; }
+.alerte { background: #fde3e3; color: #a12424; padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; }
